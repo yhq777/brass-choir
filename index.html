@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b181e">
+<meta name="description" content="A planetary music box by Huaiqian Ye. Watch the film, turn the gears and compose a 48-note melody with sixteen pins.">
+<meta property="og:title" content="Brass Choir · A planetary music box">
+<meta property="og:image" content="https://yhq777.github.io/brass-choir/media/cover.jpg">
+<meta property="og:description" content="Three little worlds play the same sixteen notes in a different order.">
+<title>Brass Choir · Huaiqian Ye</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" id="home" href="https://yhq777.github.io/"><img src="mark.svg" alt="" width="30" height="30">Huaiqian Ye</a>
+  <nav><a href="#instrument" data-zh="演奏">Play</a><a href="#how" data-zh="原理">Mechanism</a><a href="https://github.com/yhq777/brass-choir" class="source">GitHub ↗</a><button id="lang">中文</button></nav>
+</header>
+<main>
+  <section class="film">
+    <div class="intro">
+      <span class="micro" data-zh="机械乐器　 /　01">Mechanical instruments　/　01</span>
+      <h1>Brass<br><i>Choir</i></h1>
+      <p class="subtitle" data-zh="星轨八音盒">A planetary music box</p>
+      <p data-zh="三颗宝石绕着太阳转。每当一颗宝石对准外圈的灯，就响起一个音。转完一圈，你会听到 48 个音。">Three jewels circle a sun. Each sings when it lines up with a light on the rim. One turn plays 48 notes.</p>
+      <a class="cta" href="#instrument"><span data-zh="写一段自己的旋律">Compose a melody</span><span>↓</span></a>
+    </div>
+    <figure>
+      <div class="player"><video controls playsinline preload="none" poster="media/cover.jpg" id="film" width="1920" height="1080" aria-label="Brass Choir"><source src="media/brass-choir.mp4" type="video/mp4"></video></div>
+      <figcaption><span data-zh="原声音轨　·　16 秒　·　48 帧／秒">Original score　·　16 s　·　48 fps</span><a href="media/brass-choir.mp4" download data-zh="下载短片 ↓">Download film ↓</a></figcaption>
+    </figure>
+  </section>
+  <section id="instrument">
+    <div class="between"><h2 data-zh="转动琴盘">Wind the dial</h2><span class="micro" data-zh="02　/　互动乐器">02　/　Instrument</span></div>
+    <div class="workbench">
+      <div>
+        <div class="stage" id="stage">
+          <img src="media/poster.jpg" loading="lazy" width="1920" height="1080" alt="Brass, blue enamel and three gemstone gears" id="still">
+          <canvas id="viewer" width="900" height="600" tabindex="0" hidden></canvas>
+          <button id="load" data-zh="加载 3D 模型 · 8.4 MB">Load 3D model · 8.4 MB</button>
+        </div>
+        <div class="lens"><label for="zoom" data-zh="镜头">Zoom</label><input type="range" id="zoom" min="1" max="2.4" step="0.02" value="1" disabled><button id="over" disabled data-zh="俯视">Overhead</button><button id="resetCam" disabled data-zh="复位">Reset view</button></div>
+        <p id="loadInfo" role="status" class="hint"></p>
+      </div>
+      <div class="desk">
+        <div class="transport"><button id="play" class="cta">▶ Play</button><button id="rewind" data-zh="回到起点">Restart</button><output id="counter">01 / 48</output></div>
+        <div class="tempo"><label for="bpm" data-zh="速度">Tempo</label><input id="bpm" type="range" min="54" max="144" value="90"><output for="bpm" id="speed">90 BPM</output></div>
+        <div class="voices" id="voices">
+          <button aria-pressed="true" data-zh="翡翠 · 低音">Jade · Low</button>
+          <button aria-pressed="true" data-zh="珊瑚 · 高音">Coral · High</button>
+          <button aria-pressed="true" data-zh="青金 · 中音">Lapis · Mid</button>
+        </div>
+        <p class="hint" data-zh="点宝石可静音。选择一个音位，用下方音阶改音。">Tap a jewel to mute it. Select a pin and choose its pitch below.</p>
+        <div id="pins"></div>
+        <div class="edit"><span id="pinLabel"></span><select id="pitch" aria-labelledby="pinLabel"></select><button id="listen" data-zh="试听">Preview</button></div>
+        <div class="tools"><button id="original" data-zh="恢复原曲">Restore score</button><button id="save" data-zh="导出 MIDI ↓">Export MIDI ↓</button></div>
+        <p id="status" role="status" class="hint"></p>
+      </div>
+    </div>
+  </section>
+  <section id="how">
+    <div>
+      <span class="micro" data-zh="03　/　机械原理">03　/　Mechanism</span>
+      <h2 data-zh="为什么是 48 个音？">Why 48 notes?</h2>
+      <div class="resources"><a href="media/brass-choir.glb" download data-zh="动画模型 GLB ↓">Animated GLB ↓</a><a href="media/brass-choir.mid" download data-zh="原曲 MIDI ↓">Original MIDI ↓</a></div>
+    </div>
+    <div class="prose">
+      <p data-zh="外圈有 16 个音位，相邻音位之间是 22.5°。三颗宝石彼此相距 120°，恰好是 5 又 1/3 个音位。所以第一颗对准一盏灯时，另外两颗分别差 1/3 格和 2/3 格。">Sixteen pins put 22.5° between notes. The three jewels sit 120° apart, or five and a third pins. When one jewel reaches a pin, the other two have a third and two thirds of a step to go.</p>
+      <p data-zh="结果是每转 7.5° 会有一颗宝石发声，三声部轮流唱。试着只留下翡翠声部，然后把另外两颗加回来。你改动的每个音位都会在一圈里响三次，分别落在不同的八度。">Every 7.5°, a different voice sounds. Try leaving just Jade on, then bring the others back. Change a single pin and you’ll hear that edit three times per turn, in three octaves.</p>
+      <p data-zh="固定的内齿圈有 72 齿。太阳轮和三个行星轮各有 24 齿。支架公转一圈时，太阳轮转四圈，三个行星轮各自反向转两圈。模型按这个比例运动，声音由程序合成。">The fixed ring has 72 teeth. The sun and each planet have 24. As the carrier travels once around the dial, the sun turns four times and each planet turns twice in reverse. The model follows those ratios. The sound is synthesized.</p>
+    </div>
+  </section>
+</main>
+<footer class="bar"><a href="https://github.com/yhq777/brass-choir" data-zh="渲染器与源码 ↗">Renderer &amp; source ↗</a><a href="https://github.com/yhq777">yhq777　/　2026</a></footer>
+</body>
+</html>

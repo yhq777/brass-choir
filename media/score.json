@@ -1,0 +1,290 @@
+[
+  {
+    "tick": 0,
+    "planet": 0,
+    "pin": 0,
+    "midi": 50
+  },
+  {
+    "tick": 1,
+    "planet": 2,
+    "pin": 11,
+    "midi": 60
+  },
+  {
+    "tick": 2,
+    "planet": 1,
+    "pin": 6,
+    "midi": 77
+  },
+  {
+    "tick": 3,
+    "planet": 0,
+    "pin": 1,
+    "midi": 57
+  },
+  {
+    "tick": 4,
+    "planet": 2,
+    "pin": 12,
+    "midi": 67
+  },
+  {
+    "tick": 5,
+    "planet": 1,
+    "pin": 7,
+    "midi": 76
+  },
+  {
+    "tick": 6,
+    "planet": 0,
+    "pin": 2,
+    "midi": 55
+  },
+  {
+    "tick": 7,
+    "planet": 2,
+    "pin": 13,
+    "midi": 64
+  },
+  {
+    "tick": 8,
+    "planet": 1,
+    "pin": 8,
+    "midi": 74
+  },
+  {
+    "tick": 9,
+    "planet": 0,
+    "pin": 3,
+    "midi": 53
+  },
+  {
+    "tick": 10,
+    "planet": 2,
+    "pin": 14,
+    "midi": 60
+  },
+  {
+    "tick": 11,
+    "planet": 1,
+    "pin": 9,
+    "midi": 81
+  },
+  {
+    "tick": 12,
+    "planet": 0,
+    "pin": 4,
+    "midi": 57
+  },
+  {
+    "tick": 13,
+    "planet": 2,
+    "pin": 15,
+    "midi": 57
+  },
+  {
+    "tick": 14,
+    "planet": 1,
+    "pin": 10,
+    "midi": 77
+  },
+  {
+    "tick": 15,
+    "planet": 0,
+    "pin": 5,
+    "midi": 60
+  },
+  {
+    "tick": 16,
+    "planet": 2,
+    "pin": 0,
+    "midi": 62
+  },
+  {
+    "tick": 17,
+    "planet": 1,
+    "pin": 11,
+    "midi": 72
+  },
+  {
+    "tick": 18,
+    "planet": 0,
+    "pin": 6,
+    "midi": 53
+  },
+  {
+    "tick": 19,
+    "planet": 2,
+    "pin": 1,
+    "midi": 69
+  },
+  {
+    "tick": 20,
+    "planet": 1,
+    "pin": 12,
+    "midi": 79
+  },
+  {
+    "tick": 21,
+    "planet": 0,
+    "pin": 7,
+    "midi": 52
+  },
+  {
+    "tick": 22,
+    "planet": 2,
+    "pin": 2,
+    "midi": 67
+  },
+  {
+    "tick": 23,
+    "planet": 1,
+    "pin": 13,
+    "midi": 76
+  },
+  {
+    "tick": 24,
+    "planet": 0,
+    "pin": 8,
+    "midi": 50
+  },
+  {
+    "tick": 25,
+    "planet": 2,
+    "pin": 3,
+    "midi": 65
+  },
+  {
+    "tick": 26,
+    "planet": 1,
+    "pin": 14,
+    "midi": 72
+  },
+  {
+    "tick": 27,
+    "planet": 0,
+    "pin": 9,
+    "midi": 57
+  },
+  {
+    "tick": 28,
+    "planet": 2,
+    "pin": 4,
+    "midi": 69
+  },
+  {
+    "tick": 29,
+    "planet": 1,
+    "pin": 15,
+    "midi": 69
+  },
+  {
+    "tick": 30,
+    "planet": 0,
+    "pin": 10,
+    "midi": 53
+  },
+  {
+    "tick": 31,
+    "planet": 2,
+    "pin": 5,
+    "midi": 72
+  },
+  {
+    "tick": 32,
+    "planet": 1,
+    "pin": 0,
+    "midi": 74
+  },
+  {
+    "tick": 33,
+    "planet": 0,
+    "pin": 11,
+    "midi": 48
+  },
+  {
+    "tick": 34,
+    "planet": 2,
+    "pin": 6,
+    "midi": 65
+  },
+  {
+    "tick": 35,
+    "planet": 1,
+    "pin": 1,
+    "midi": 81
+  },
+  {
+    "tick": 36,
+    "planet": 0,
+    "pin": 12,
+    "midi": 55
+  },
+  {
+    "tick": 37,
+    "planet": 2,
+    "pin": 7,
+    "midi": 64
+  },
+  {
+    "tick": 38,
+    "planet": 1,
+    "pin": 2,
+    "midi": 79
+  },
+  {
+    "tick": 39,
+    "planet": 0,
+    "pin": 13,
+    "midi": 52
+  },
+  {
+    "tick": 40,
+    "planet": 2,
+    "pin": 8,
+    "midi": 62
+  },
+  {
+    "tick": 41,
+    "planet": 1,
+    "pin": 3,
+    "midi": 77
+  },
+  {
+    "tick": 42,
+    "planet": 0,
+    "pin": 14,
+    "midi": 48
+  },
+  {
+    "tick": 43,
+    "planet": 2,
+    "pin": 9,
+    "midi": 69
+  },
+  {
+    "tick": 44,
+    "planet": 1,
+    "pin": 4,
+    "midi": 81
+  },
+  {
+    "tick": 45,
+    "planet": 0,
+    "pin": 15,
+    "midi": 45
+  },
+  {
+    "tick": 46,
+    "planet": 2,
+    "pin": 10,
+    "midi": 65
+  },
+  {
+    "tick": 47,
+    "planet": 1,
+    "pin": 5,
+    "midi": 84
+  }
+]
