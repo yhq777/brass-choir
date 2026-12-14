@@ -23,8 +23,8 @@ let ctx = null,
 let viewer,
   loading = false,
   loadError = false,
-  az = -1.16,
-  elev = 1.04,
+  az = -1.32,
+  elev = 0.838,
   zoom = 1;
 const pinButtons = Array.from({ length: 16 }, (_, i) => {
   const b = document.createElement("button");
@@ -41,6 +41,7 @@ for (let i = 48; i <= 83; i++) el("pitch").add(new Option(pitchName(i), String(i
 function showPins() {
   pinButtons.forEach((b, i) => {
     b.lastElementChild.textContent = pitchName(pins[i]);
+    b.style.setProperty("--lift", ((pins[i] - 48) / 35 * 100) + "%");
     b.setAttribute("aria-pressed", String(selected === i));
     b.setAttribute(
       "aria-label",
@@ -52,14 +53,19 @@ function showPins() {
   enabled.forEach((on, i) => voices[i].setAttribute("aria-pressed", String(on)));
   el("bpm").value = String(bpm);
   el("speed").textContent = bpm + " BPM";
-  el("play").textContent = playing ? tr("Ⅱ Pause", "Ⅱ 暂停") : tr("▶ Play", "▶ 演奏");
+  el("play").textContent = playing ? tr("Pause", "暂停") : tr("Play", "演奏");
+  el("play").classList.toggle("paused", playing);
+  el("lower").disabled = pins[selected] === 48;
+  el("higher").disabled = pins[selected] === 83;
+  showStrike(note(Math.floor(position()), pins));
 }
 function loadLabel() {
-  el("load").textContent = loading
+  el("loadLabel").textContent = loading
     ? tr("Opening…", "正在加载…")
     : loadError
       ? tr("Retry 3D", "重新加载")
-      : tr("Load 3D model · 8.4 MB", "加载 3D 模型 · 8.4 MB");
+      : tr("Explore in 3D · 8.4 MB", "加载 3D 模型 · 8.4 MB");
+  el("loadInfo").hidden = !viewer && !loadError;
   el("loadInfo").textContent = viewer
     ? tr("Drag or use the arrow keys to orbit.", "拖动或用方向键环绕观察。")
     : loadError
@@ -72,6 +78,17 @@ function loadLabel() {
 function translate() {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   for (const [item, en] of text) item.textContent = zh ? item.dataset.zh : en;
+  for (const [id, en, cn] of [
+    ["rewind", "Restart", "回到起点"],
+    ["lower", "One semitone down", "降低半音"],
+    ["higher", "One semitone up", "升高半音"],
+    ["lang", "Switch to Chinese", "切换英文"]
+  ]) {
+    const label = tr(en, cn);
+    el(id).title = label;
+    el(id).setAttribute("aria-label", label);
+  }
+  el("still").alt=tr("A brass sun and three jeweled gears on a blue enamel dial","蓝色珐琅琴盘，黄铜太阳和三枚镶嵌宝石的齿轮");
   el("lang").textContent = tr("中文", "EN");
   el("home").href = "https://yhq777.github.io/?lang=" + tr("en", "zh");
   canvas.setAttribute(
@@ -111,6 +128,8 @@ el("load").onclick = async () => {
     viewer = await createViewer(canvas, "media/brass-choir.glb");
     canvas.hidden = false;
     el("still").hidden = true;
+    el("spark").hidden = true;
+    el("lensControls").hidden = false;
     el("load").hidden = true;
     for (const id of ["zoom", "over", "resetCam"]) el(id).disabled = false;
     resize();
@@ -166,8 +185,8 @@ el("over").onclick = () => {
   render(position());
 };
 el("resetCam").onclick = () => {
-  az = -1.16;
-  elev = 1.04;
+  az = -1.32;
+  elev = 0.838;
   zoom = 1;
   el("zoom").value = "1";
   render(position());
@@ -268,10 +287,32 @@ function schedule() {
     next++;
   }
 }
+// Project a light onto the unmodified Metal still before the WebGL model loads.
+// Camera and pin radius match the still. The cue follows the same event as the synth.
+function showStrike(n) {
+  const tone = ["var(--jade)", "var(--coral)", "var(--lapis)"][n.planet];
+  const on = playing && enabled[n.planet];
+  voices.forEach((v, i) => v.classList.toggle("active", on && i === n.planet));
+  el("voiceNote").textContent = on ? pitchName(n.midi) : "—";
+  el("voiceNote").style.color = on ? tone : "";
+  el("counter").style.setProperty("--step", (100 * (n.tick+1) / 48) + "%");
+  const spark = el("spark");
+  spark.hidden = !on || Boolean(viewer);
+  if (!spark.hidden) {
+    const a = Math.PI * n.pin / 8 + 1.32;
+    const x = 4.35 * Math.sin(a), y = 4.35 * Math.cos(a);
+    const z = 1.1;
+    const depth = 17.8 - y * Math.cos(.838) - z * Math.sin(.838);
+    spark.style.left = (50 + 50 * x / (depth * .318 * 1.2)) + "%";
+    spark.style.top = (50 + 50 * (y * Math.sin(.838) - z * Math.cos(.838)) / (depth * .318)) + "%";
+    spark.style.color = tone;
+  }
+}
 function paint(t) {
   const tick = Math.floor(t) % 48;
   if (tick !== lastTick) {
     const n = note(tick, pins);
+    showStrike(n);
     for (const b of pinButtons) b.classList.remove("playing");
     if (playing && enabled[n.planet]) {
       const pin = pinButtons[n.pin];
@@ -358,6 +399,13 @@ voices.forEach(
       showPins();
     }),
 );
+for (const [id, step] of [["lower", -1], ["higher", 1]]) {
+  el(id).onclick = () => {
+    pins[selected] = Math.min(83, Math.max(48, pins[selected] + step));
+    showPins();
+    if (!playing) el("listen").click();
+  };
+}
 el("pitch").onchange = (e) => {
   pins[selected] = Number(e.target.value);
   showPins();

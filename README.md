@@ -6,7 +6,7 @@
 
 **What does a gearbox sound like?** Three jewels move past sixteen pins. Each time a jewel reaches a pin, it plays the pitch stored there. Move a single note and you'll hear it in three registers before the dial comes back around.
 
-Try muting Coral and Lapis. Jade plays a sixteen-note phrase. Turn the other two back on to fill the gaps. Edit a pin, change the tempo, then export the result as a three-channel MIDI file. You can play and edit the score without downloading the 3D model. The browser synthesizes the sound locally.
+Try muting Coral and Lapis. Jade plays a sixteen-note phrase. Turn the other two back on to fill the gaps. Edit a pin, change the tempo, then export the result as a three-channel MIDI file. You can play and edit the score without downloading the 3D model. The browser synthesizes the sound locally. Before loading the model, a light follows each note on the [Metal render](media/atelier.jpg). The sixteen brass bars show the relative pitch of the pins. Select a pin and tap − or + to hear a semitone change while paused.
 
 ## Why 48 notes fit in a single turn
 
